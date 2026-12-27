@@ -1,0 +1,19 @@
+name: Zbuduj jar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Spakuj mod do .jar
+        run: zip -r -X rizzmevisuals.jar META-INF assets pl fabric.mod.json rizzmemod.mixins.json rizzmemod-refmap.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rizzmevisuals
+          path: rizzmevisuals.jar  
